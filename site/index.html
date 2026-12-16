@@ -59,6 +59,69 @@
       mix-blend-mode: screen;
     }
 
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      background: var(--burgundy);
+      transition: opacity 250ms ease, visibility 0s linear 250ms;
+    }
+
+    .preloading .preloader {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transition: none;
+    }
+
+    .preloader-content {
+      width: min(12rem, 65vw);
+      background: var(--burgundy);
+    }
+
+    .preloader .brand-mark { width: 100%; }
+
+    .preloader-track {
+      display: block;
+      width: 3.75rem;
+      height: 2px;
+      margin: .9rem auto 0;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgb(255 255 255 / .25);
+    }
+
+    .preloader-track::after {
+      display: block;
+      width: 40%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--white);
+      content: '';
+    }
+
+    .preloading .preloader-content { animation: introduce-brand 280ms cubic-bezier(.2, .7, .3, 1) both; }
+    .preloading .preloader-track::after { animation: sweep-track 740ms ease-in-out infinite; }
+
+    @keyframes introduce-brand {
+      from { opacity: .55; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes sweep-track {
+      from { transform: translateX(-105%); }
+      to { transform: translateX(255%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .preloader { display: none; }
+    }
+
     .hero h1 {
       margin-top: clamp(.8rem, 2vw, 1.8rem);
       font-family: Georgia, 'Times New Roman', serif;
@@ -217,8 +280,44 @@
       }
     }
   </style>
+  <script>
+    (() => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const root = document.documentElement;
+      const startedAt = performance.now();
+      let readyTimer;
+      const deadline = window.setTimeout(dismiss, 850);
+
+      function dismiss() {
+        root.classList.remove('preloading');
+        window.clearTimeout(deadline);
+        window.clearTimeout(readyTimer);
+        window.removeEventListener('load', finishAfterLoad);
+        window.removeEventListener('pagehide', dismiss);
+        document.removeEventListener('focusin', dismiss);
+      }
+
+      function finishAfterLoad() {
+        const remaining = Math.max(0, 360 - (performance.now() - startedAt));
+        readyTimer = window.setTimeout(dismiss, remaining);
+      }
+
+      window.addEventListener('load', finishAfterLoad, { once: true });
+      window.addEventListener('pagehide', dismiss, { once: true });
+      document.addEventListener('focusin', dismiss, { once: true });
+      root.classList.add('preloading');
+    })();
+  </script>
 </head>
 <body>
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader-content">
+      <div class="brand-mark"><img src="eyes-brand.jpg" alt="" width="1280" height="853" fetchpriority="high"></div>
+      <span class="preloader-track"></span>
+    </div>
+  </div>
+
   <main class="page">
     <header class="hero">
       <div class="hero-content">
