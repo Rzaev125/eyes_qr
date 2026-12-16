@@ -3,18 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#bf152e">
+  <meta name="theme-color" content="#5c0309">
   <meta name="description" content="EYES mağazalarının ünvanları, telefon nömrələri, WhatsApp və Instagram hesabları.">
   <title>EYES — Mağazalar və əlaqə</title>
   <style>
     :root {
       color-scheme: light;
-      --red: #bf152e;
-      --dark-red: #951226;
-      --ink: #251d20;
-      --muted: #61565a;
-      --line: #e8dfe1;
-      --white: #fff;
+      --burgundy: #5c0309;
+      --burgundy-hover: #410206;
+      --white: #fefdfe;
+      --ink: #2c181a;
+      --muted: #624c4e;
+      --line: #e9dadd;
+      --control-line: #9e7074;
+      --tint: #faeff0;
       font-family: 'Segoe UI', system-ui, sans-serif;
     }
 
@@ -28,7 +30,7 @@
     }
 
     .masthead {
-      background: var(--red);
+      background: var(--burgundy);
       color: var(--white);
       padding-block: clamp(1.75rem, 5vw, 3.5rem);
     }
@@ -85,11 +87,11 @@
       display: inline-flex;
       align-items: center;
       min-height: 2.75rem;
-      color: var(--ink);
+      color: var(--burgundy);
       font-weight: 650;
       font-variant-numeric: tabular-nums;
       text-underline-offset: .18em;
-      text-decoration-color: #aa969c;
+      text-decoration-color: var(--control-line);
       white-space: nowrap;
     }
 
@@ -101,27 +103,28 @@
       justify-content: center;
       min-height: 2.75rem;
       padding: .5rem .8rem;
-      border: 1px solid var(--line);
+      border: 1px solid var(--control-line);
       border-radius: .45rem;
-      color: var(--ink);
+      color: var(--burgundy);
       font-size: .875rem;
       font-weight: 650;
       text-decoration: none;
     }
 
     .action--whatsapp {
-      color: var(--dark-red);
-      background: #fff2f4;
-      border-color: #f2d5da;
+      color: var(--white);
+      background: var(--burgundy);
+      border-color: var(--burgundy);
     }
 
     @media (hover: hover) {
-      .phone:hover { color: var(--dark-red); }
-      .action:hover { border-color: var(--dark-red); color: var(--dark-red); }
+      .phone:hover { color: var(--burgundy-hover); text-decoration-color: currentColor; }
+      .action:hover { background: var(--tint); border-color: var(--burgundy); }
+      .action--whatsapp:hover { background: var(--burgundy-hover); border-color: var(--burgundy-hover); }
     }
 
     a:focus-visible {
-      outline: 2px solid var(--dark-red);
+      outline: 2px solid var(--burgundy);
       outline-offset: 3px;
     }
 
