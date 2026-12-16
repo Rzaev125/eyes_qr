@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#bf152e">
+  <meta name="description" content="EYES mağazalarının ünvanları, telefon nömrələri, WhatsApp və Instagram hesabları.">
+  <title>EYES — Mağazalar və əlaqə</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --red: #bf152e;
+      --dark-red: #951226;
+      --ink: #251d20;
+      --muted: #61565a;
+      --line: #e8dfe1;
+      --white: #fff;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--white); }
+    h1, h2, p { margin: 0; }
+
+    .wrap {
+      width: min(100% - 2.75rem, 50rem);
+      margin-inline: auto;
+    }
+
+    .masthead {
+      background: var(--red);
+      color: var(--white);
+      padding-block: clamp(1.75rem, 5vw, 3.5rem);
+    }
+
+    h1 {
+      font-family: 'Arial Black', 'Segoe UI', sans-serif;
+      font-weight: 900;
+      font-size: clamp(4.15rem, 13vw, 7.2rem);
+      line-height: .88;
+      letter-spacing: -.075em;
+    }
+
+    .masthead p {
+      margin-top: .95rem;
+      font-size: clamp(.92rem, 2.5vw, 1.125rem);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    main { padding-bottom: 1.5rem; }
+
+    .branch {
+      display: grid;
+      align-items: center;
+      gap: 1rem 2rem;
+      border-bottom: 1px solid var(--line);
+      padding-block: 1.45rem;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 4.4vw, 2rem);
+      font-weight: 750;
+      line-height: 1.15;
+      letter-spacing: -.04em;
+    }
+
+    .address {
+      color: var(--muted);
+      margin-top: .4rem;
+      font-size: .9375rem;
+      line-height: 1.45;
+    }
+
+    .phone {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      color: var(--ink);
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      text-underline-offset: .18em;
+      text-decoration-color: #aa969c;
+      white-space: nowrap;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+
+    .action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: .5rem .8rem;
+      border: 1px solid var(--line);
+      border-radius: .45rem;
+      color: var(--ink);
+      font-size: .875rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .action--whatsapp {
+      color: var(--dark-red);
+      background: #fff2f4;
+      border-color: #f2d5da;
+    }
+
+    @media (hover: hover) {
+      .phone:hover { color: var(--dark-red); }
+      .action:hover { border-color: var(--dark-red); color: var(--dark-red); }
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--dark-red);
+      outline-offset: 3px;
+    }
+
+    @media (min-width: 39rem) {
+      .branch { grid-template-columns: 1fr 15rem; padding-block: 1.7rem; }
+    }
+
+    @media (max-width: 38.999rem) {
+      .branch { row-gap: .35rem; }
+      .action { min-width: 6.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <h1>EYES</h1>
+      <p>Dəftərxana, ofis ləvazimatları və oyuncaqlar</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="branch" aria-labelledby="abseron">
+      <div>
+        <h2 id="abseron">Abşeron</h2>
+        <p class="address">Abşeron Ticarət Mərkəzi, 15-ci korpus, mağaza 6<br>Topdan satış</p>
+      </div>
+      <div>
+        <a class="phone" href="tel:+994552791879" aria-label="Abşeron, zəng et: +994 55 279 18 79">+994 55 279 18 79</a>
+        <div class="actions">
+          <a class="action action--whatsapp" href="https://wa.me/994552791879" aria-label="Abşeron, WhatsApp">WhatsApp</a>
+          <a class="action" href="https://www.instagram.com/eyes.az/" aria-label="Abşeron, Instagram">Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="branch" aria-labelledby="may">
+      <div>
+        <h2 id="may">28 May</h2>
+        <p class="address">Dilarə Əliyeva küçəsi 236</p>
+      </div>
+      <div>
+        <a class="phone" href="tel:+994703462939" aria-label="28 May, zəng et: +994 70 346 29 39">+994 70 346 29 39</a>
+        <div class="actions">
+          <a class="action action--whatsapp" href="https://wa.me/994703462939" aria-label="28 May, WhatsApp">WhatsApp</a>
+          <a class="action" href="https://www.instagram.com/eyes_28_may/" aria-label="28 May, Instagram">Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="branch" aria-labelledby="inqilab">
+      <div>
+        <h2 id="inqilab">İnqilab</h2>
+        <p class="address">Həsən Əliyev küçəsi 22</p>
+      </div>
+      <div>
+        <a class="phone" href="tel:+994993462939" aria-label="İnqilab, zəng et: +994 99 346 29 39">+994 99 346 29 39</a>
+        <div class="actions">
+          <a class="action" href="https://www.instagram.com/eyes_inqlab/" aria-label="İnqilab, Instagram">Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
