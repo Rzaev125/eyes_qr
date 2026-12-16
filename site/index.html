@@ -33,12 +33,21 @@
       padding-block: clamp(1.75rem, 5vw, 3.5rem);
     }
 
-    h1 {
-      font-family: 'Arial Black', 'Segoe UI', sans-serif;
-      font-weight: 900;
-      font-size: clamp(4.15rem, 13vw, 7.2rem);
-      line-height: .88;
-      letter-spacing: -.075em;
+    .brand-mark {
+      position: relative;
+      width: min(100%, 21rem);
+      aspect-ratio: 484 / 129;
+      overflow: hidden;
+    }
+
+    .brand-mark img {
+      position: absolute;
+      /* Frame the mark at (384, 253) in the original 1280 × 853 photo. */
+      inset: calc(-253 / 129 * 100%) auto auto calc(-384 / 484 * 100%);
+      width: calc(1280 / 484 * 100%);
+      height: auto;
+      filter: grayscale(1) contrast(1.4);
+      mix-blend-mode: screen;
     }
 
     .masthead p {
@@ -129,7 +138,7 @@
 <body>
   <header class="masthead">
     <div class="wrap">
-      <h1>EYES</h1>
+      <h1 class="brand-mark"><img src="eyes-brand.jpg" alt="EYES" width="1280" height="853"></h1>
       <p>Dəftərxana, ofis ləvazimatları və oyuncaqlar</p>
     </div>
   </header>
