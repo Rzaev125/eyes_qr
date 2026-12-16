@@ -14,7 +14,6 @@
       --white: #fefdfe;
       --page: #f7f1f2;
       --ink: #2c181a;
-      --muted: #624c4e;
       --line: #e9dadd;
       --control-line: #9e7074;
       --tint: #faeff0;
@@ -193,9 +192,17 @@
 
     .address {
       margin-top: .45rem;
-      color: var(--muted);
       font-size: .9rem;
       line-height: 1.5;
+    }
+
+    .address-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      color: var(--burgundy);
+      text-decoration-color: var(--control-line);
+      text-underline-offset: .18em;
     }
 
     .branch-type {
@@ -253,6 +260,7 @@
 
     @media (hover: hover) {
       .branch-nav a:hover, .channel:hover { border-color: var(--burgundy); background: var(--tint); }
+      .address-link:hover { color: var(--burgundy-dark); text-decoration-color: currentColor; }
       .phone:hover { border-color: var(--burgundy-dark); background: var(--burgundy-dark); }
     }
 
@@ -338,7 +346,10 @@
     <div class="branches">
       <section class="branch" id="abseron" aria-labelledby="abseron-title" tabindex="-1">
         <h2 id="abseron-title">Abşeron</h2>
-        <p class="address">Abşeron Ticarət Mərkəzi, 15-ci korpus, mağaza 6<span class="branch-type">Topdan satış</span></p>
+        <p class="address">
+          <a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ab%C5%9Feron+Ticar%C9%99t+M%C9%99rk%C9%99zi%2C+L%C3%B6kbatan%2C+Bak%C4%B1" aria-label="Abşeron Ticarət Mərkəzi, 15-ci korpus, mağaza 6, xəritədə aç">Abşeron Ticarət Mərkəzi, 15-ci korpus, mağaza 6</a>
+          <span class="branch-type">Topdan satış</span>
+        </p>
         <div class="contacts">
           <a class="phone" href="tel:+994552791879" aria-label="Abşeron, zəng et, +994 55 279 18 79">
             <span class="phone-label">Zəng et</span><span class="phone-number">+994 55 279 18 79</span>
@@ -352,7 +363,9 @@
 
       <section class="branch" id="may" aria-labelledby="may-title" tabindex="-1">
         <h2 id="may-title">28 May</h2>
-        <p class="address">Dilarə Əliyeva küçəsi 236</p>
+        <p class="address">
+          <a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Dilar%C9%99+%C6%8Fliyeva+k%C3%BC%C3%A7%C9%99si+236%2C+Bak%C4%B1%2C+Az%C9%99rbaycan" aria-label="Dilarə Əliyeva küçəsi 236, xəritədə aç">Dilarə Əliyeva küçəsi 236</a>
+        </p>
         <div class="contacts">
           <a class="phone" href="tel:+994703462939" aria-label="28 May, zəng et, +994 70 346 29 39">
             <span class="phone-label">Zəng et</span><span class="phone-number">+994 70 346 29 39</span>
@@ -366,7 +379,9 @@
 
       <section class="branch" id="inqilab" aria-labelledby="inqilab-title" tabindex="-1">
         <h2 id="inqilab-title">İnqilab</h2>
-        <p class="address">Həsən Əliyev küçəsi 22</p>
+        <p class="address">
+          <a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Akademik+H%C9%99s%C9%99n+%C6%8Fliyev+k%C3%BC%C3%A7%C9%99si+22%2C+Bak%C4%B1%2C+Az%C9%99rbaycan" aria-label="Həsən Əliyev küçəsi 22, xəritədə aç">Həsən Əliyev küçəsi 22</a>
+        </p>
         <div class="contacts">
           <a class="phone" href="tel:+994993462939" aria-label="İnqilab, zəng et, +994 99 346 29 39">
             <span class="phone-label">Zəng et</span><span class="phone-number">+994 99 346 29 39</span>
