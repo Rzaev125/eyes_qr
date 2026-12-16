@@ -7,10 +7,8 @@
 
 ## Обновление страницы
 
-После изменения `site/index.html` опубликуйте папку `site` в существующий проект Cloudflare Pages `eyes-contacts`.
+После пуша в `main` GitHub Actions публикует папку `site` в существующий проект Cloudflare Pages `eyes-contacts`. Результат виден в разделе [Actions](https://github.com/Rzaev125/eyes_qr/actions).
 
-```sh
-npx wrangler pages deploy ./site --project-name eyes-contacts --branch main
-```
+Для публикации workflow использует переменную `CLOUDFLARE_ACCOUNT_ID` и секрет `CLOUDFLARE_API_TOKEN` с разрешением `Cloudflare Pages: Edit` на аккаунт проекта.
 
 Постоянный адрес проекта используется в обоих файлах QR-кода.
